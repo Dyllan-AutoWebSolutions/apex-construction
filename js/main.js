@@ -22,16 +22,19 @@
   var header = document.querySelector('.site-header');
   var bar = document.querySelector('.action-bar');
   var hero = document.querySelector('.hero');
-  function onScroll() {
+  // Hero height is read once per frame at most (avoids forced layout on load/scroll)
+  var limit = 400, ticking = false;
+  function measure() { limit = hero ? hero.offsetHeight * 0.8 : 400; }
+  function update() {
+    ticking = false;
     var y = window.scrollY;
     if (header) header.classList.toggle('scrolled', y > 8);
-    if (bar) {
-      var limit = hero ? hero.offsetHeight * 0.8 : 400;
-      bar.classList.toggle('show', y > limit);
-    }
+    if (bar) bar.classList.toggle('show', y > limit);
   }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('resize', function () { requestAnimationFrame(measure); }, { passive: true });
+  requestAnimationFrame(function () { measure(); update(); });
 
   // Reveal on scroll
   var items = document.querySelectorAll('.reveal');
