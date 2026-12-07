@@ -19,8 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-home-1536.webp" imagesrcset="assets/img/hero-home-800.webp 800w, assets/img/hero-home-1200.webp 1200w, assets/img/hero-home-1536.webp 1536w" imagesizes="100vw" media="(min-width: 721px)">
-<link rel="preload" as="image" href="assets/img/hero-home-mobile-800.webp" imagesrcset="assets/img/hero-home-mobile-480.webp 480w, assets/img/hero-home-mobile-800.webp 800w" imagesizes="100vw" media="(max-width: 720px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/video/hero-timelapse-poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/styles.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="js/main.js" defer></script>
@@ -88,23 +87,40 @@
 
 <main id="main">
 
-<section class="hero hero-home">
-  <div class="hero-media">
-    <picture>
-      <source media="(max-width: 720px)" srcset="assets/img/hero-home-mobile-480.webp 480w, assets/img/hero-home-mobile-800.webp 800w" sizes="100vw" type="image/webp">
-      <source srcset="assets/img/hero-home-800.webp 800w, assets/img/hero-home-1200.webp 1200w, assets/img/hero-home-1536.webp 1536w" sizes="100vw" type="image/webp">
-      <img src="assets/img/hero-home-1536.webp" alt="Roller compacting a gravel platform at an industrial site near Worcester" width="1536" height="768" fetchpriority="high">
-    </picture>
+<section class="hero hero-home" data-hero="video">
+  <div class="hero-media" aria-hidden="true">
+    <img class="hero-poster" src="assets/video/hero-timelapse-poster.webp" alt="" width="1280" height="720" fetchpriority="high">
+    <video class="hero-video" muted playsinline loop preload="none" data-src="assets/video/hero-timelapse-720.mp4" data-src-sm="assets/video/hero-timelapse-480.mp4"></video>
+    <div class="hero-slides">
+      <img class="slide" style="animation-delay: 0s" data-src="assets/img/hero-tl-1-1536.webp" data-srcset="assets/img/hero-tl-1-800.webp 800w, assets/img/hero-tl-1-1200.webp 1200w, assets/img/hero-tl-1-1536.webp 1536w" sizes="100vw" alt="">
+      <img class="slide" style="animation-delay: 6s" data-src="assets/img/hero-tl-2-1536.webp" data-srcset="assets/img/hero-tl-2-800.webp 800w, assets/img/hero-tl-2-1200.webp 1200w, assets/img/hero-tl-2-1536.webp 1536w" sizes="100vw" alt="">
+      <img class="slide" style="animation-delay: 12s" data-src="assets/img/hero-tl-3-1536.webp" data-srcset="assets/img/hero-tl-3-800.webp 800w, assets/img/hero-tl-3-1200.webp 1200w, assets/img/hero-tl-3-1536.webp 1536w" sizes="100vw" alt="">
+      <img class="slide" style="animation-delay: 18s" data-src="assets/img/hero-tl-4-1536.webp" data-srcset="assets/img/hero-tl-4-800.webp 800w, assets/img/hero-tl-4-1200.webp 1200w, assets/img/hero-tl-4-1536.webp 1536w" sizes="100vw" alt="">
+      <img class="slide" style="animation-delay: 24s" data-src="assets/img/hero-tl-5-1536.webp" data-srcset="assets/img/hero-tl-5-800.webp 800w, assets/img/hero-tl-5-1200.webp 1200w, assets/img/hero-tl-5-1536.webp 1536w" sizes="100vw" alt="">
+    </div>
   </div>
   <div class="hero-shade"></div>
+  <div class="wrap slide-caps" aria-hidden="true"><div>
+    <span class="cap" style="animation-delay: 0s">Demolition</span>
+    <span class="cap" style="animation-delay: 6s">Site cleared</span>
+    <span class="cap" style="animation-delay: 12s">Ground works</span>
+    <span class="cap" style="animation-delay: 18s">Concrete &amp; steel</span>
+    <span class="cap" style="animation-delay: 24s">Handover</span>
+  </div></div>
+  <!-- DEMO ONLY: lets Anthony compare hero options. Remove this block and the hero-demo CSS/JS before launch. -->
+  <div class="hero-demo" role="group" aria-label="Hero preview options">
+    <span>Hero</span>
+    <button type="button" data-mode="video" aria-pressed="true">Video</button>
+    <button type="button" data-mode="slides" aria-pressed="false">Slideshow</button>
+  </div>
   <div class="wrap">
     <div class="hero-copy">
-      <h1 class="h">From demolition to finished concrete.</h1>
+      <h1 class="h">From <span class="y">Demolition</span> to <span class="y">Finished</span> Concrete.</h1>
       <p>One contractor clears, digs and builds, for homes, farms and businesses across the Western Cape.</p>
       <div class="btn-row">
-        <a class="btn btn-yellow btn-lg" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20Apex%20on%20your%20website." target="_blank" rel="noopener">WhatsApp Anthony</a>
+        <a class="btn btn-yellow btn-lg hide-sm" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20Apex%20on%20your%20website." target="_blank" rel="noopener">WhatsApp Anthony</a>
         <a class="btn btn-ghost btn-lg hide-sm" href="services.html">See our services</a>
-        <a class="btn btn-ghost btn-lg show-sm" href="tel:+27753147597">Call 075 314 7597</a>
+        <a class="btn btn-yellow btn-lg show-sm" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20Apex%20on%20your%20website%20and%20I%27d%20like%20a%20quote%20for%3A%20" target="_blank" rel="noopener">Get a Quote</a>
       </div>
     </div>
   </div>
@@ -114,22 +130,22 @@
   <div class="wrap">
     <div class="trust-card reveal">
       <span class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-      <h2 class="h">26 years trading</h2>
+      <h2 class="h">26 Years Trading</h2>
       <p>Demolition, civils and concrete across the Western Cape.</p>
     </div>
     <div class="trust-card reveal" data-delay="80">
       <span class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/><path d="M2 18l10 5 10-5"/></svg></span>
-      <h2 class="h">Six trades, one team</h2>
+      <h2 class="h">Six Trades, One Team</h2>
       <p>No juggling separate demolition, earthworks and concrete crews.</p>
     </div>
     <div class="trust-card reveal" data-delay="160">
       <span class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 19c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M12 3v6M9 6l3 3 3-3"/></svg></span>
-      <h2 class="h">Above and below the water</h2>
+      <h2 class="h">Above and Below the Water</h2>
       <p>Harbour work, led by a founder who started as a construction diver.</p>
     </div>
     <div class="trust-card reveal" data-delay="240">
       <span class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v3H9z"/><path d="M9 4.5H6V21h12V4.5h-3"/><path d="M9 12h6M9 16h4"/></svg></span>
-      <h2 class="h">A written quote</h2>
+      <h2 class="h">A Written Quote</h2>
       <p>Time frame, materials and cost in writing, after a site visit.</p>
     </div>
   </div>
@@ -138,14 +154,14 @@
 <section class="bg-grey one-team">
   <div class="wrap stack">
     <div class="section-head reveal">
-      <h2 class="h h2">One team on site, from the first break to the last pour.</h2>
+      <h2 class="h h2">One Team on Site, from the First Break to the Last Pour.</h2>
       <p class="lead">No juggling a demolition crew, an earthworks sub and a concrete contractor. You deal with Apex from start to finish.</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><h3 class="h">Demolish &amp; clear</h3><p>Old structures down, rubble removed, the site left level and safe.</p></div>
-      <div class="step reveal" data-delay="80"><h3 class="h">Ground works</h3><p>Earthworks, platforms, underground pipes, sewer, stormwater and roads.</p></div>
-      <div class="step reveal" data-delay="160"><h3 class="h">Concrete &amp; formwork</h3><p>Steel-reinforced structures and off-shutter walls with a clean finish.</p></div>
-      <div class="step reveal" data-delay="240"><h3 class="h">Plumbing &amp; irrigation</h3><p>Bulk water lines, reservoirs and irrigation for farms and sites.</p></div>
+      <div class="step reveal"><h3 class="h">Demolish &amp; Clear</h3><p>Old structures down, rubble removed, the site left level and safe.</p></div>
+      <div class="step reveal" data-delay="80"><h3 class="h">Ground Works</h3><p>Earthworks, platforms, underground pipes, sewer, stormwater and roads.</p></div>
+      <div class="step reveal" data-delay="160"><h3 class="h">Concrete &amp; Formwork</h3><p>Steel-reinforced structures and off-shutter walls with a clean finish.</p></div>
+      <div class="step reveal" data-delay="240"><h3 class="h">Plumbing &amp; Irrigation</h3><p>Bulk water lines, reservoirs and irrigation for farms and sites.</p></div>
     </div>
   </div>
 </section>
@@ -153,16 +169,16 @@
 <section class="section">
   <div class="wrap stack" style="gap: 48px">
     <div class="section-head reveal">
-      <h2 class="h h2">What we do</h2>
+      <h2 class="h h2">What We Do</h2>
       <a class="link-arrow" href="services.html">All services and FAQs →</a>
     </div>
     <div class="cards">
-      <a class="card reveal" href="services.html#demolition"><div class="card-img"><img src="assets/img/svc-demolition-800.webp" srcset="assets/img/svc-demolition-240.webp 240w, assets/img/svc-demolition-480.webp 480w, assets/img/svc-demolition-800.webp 800w, assets/img/svc-demolition-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Excavator demolishing a structure" width="1536" height="1024" loading="lazy"></div><div class="card-body"><h3 class="h">Demolition &amp; removal</h3><p>Houses to factories, taken down and carted away.</p></div></a>
-      <a class="card reveal" data-delay="80" href="services.html#groundworks"><div class="card-img"><img src="assets/img/svc-groundworks-800.webp" srcset="assets/img/svc-groundworks-240.webp 240w, assets/img/svc-groundworks-480.webp 480w, assets/img/svc-groundworks-800.webp 800w, assets/img/svc-groundworks-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Pipes being laid in a trench" width="1536" height="1024" loading="lazy"></div><div class="card-body"><h3 class="h">Ground works, pipe laying &amp; roads</h3><p>Earthworks, underground services, drainage and access roads.</p></div></a>
-      <a class="card reveal" data-delay="160" href="services.html#offshutter"><div class="card-img"><img src="assets/img/svc-offshutter-800.webp" srcset="assets/img/svc-offshutter-240.webp 240w, assets/img/svc-offshutter-480.webp 480w, assets/img/svc-offshutter-800.webp 800w, assets/img/svc-offshutter-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Off-shutter concrete wall and stairs" width="1536" height="1024" loading="lazy"></div><div class="card-body"><h3 class="h">Off-shutter concrete</h3><p>Feature walls and cores with a clean, exposed finish.</p></div></a>
-      <a class="card reveal" href="services.html#formwork"><div class="card-img"><img src="assets/img/svc-formwork-800.webp" srcset="assets/img/svc-formwork-240.webp 240w, assets/img/svc-formwork-480.webp 480w, assets/img/svc-formwork-800.webp 800w, assets/img/svc-formwork-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Rebar and formwork on a slab deck" width="1536" height="1024" loading="lazy"></div><div class="card-body"><h3 class="h">Formwork &amp; reinforced concrete</h3><p>Slabs, columns, beams and foundations, shuttered and steel-fixed.</p></div></a>
-      <a class="card reveal" data-delay="80" href="services.html#plumbing"><div class="card-img"><img src="assets/img/svc-irrigation-800.webp" srcset="assets/img/svc-irrigation-240.webp 240w, assets/img/svc-irrigation-480.webp 480w, assets/img/svc-irrigation-800.webp 800w, assets/img/svc-irrigation-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Irrigation riser and valve being fitted to a mainline in a vineyard trench" width="1536" height="1030" loading="lazy"></div><div class="card-body"><h3 class="h">Plumbing &amp; irrigation</h3><p>Water lines, reservoirs and vineyard irrigation.</p></div></a>
-      <a class="card reveal" data-delay="160" href="services.html#marine"><div class="card-img"><img src="assets/img/svc-marine-800.webp" srcset="assets/img/svc-marine-240.webp 240w, assets/img/svc-marine-480.webp 480w, assets/img/svc-marine-800.webp 800w, assets/img/svc-marine-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Long-reach excavator placing armour units on a breakwater" width="1536" height="1024" loading="lazy"></div><div class="card-body"><h3 class="h">Marine &amp; harbour works</h3><p>Quay walls, breakwaters and harbour structures.</p></div></a>
+      <a class="card reveal" href="services.html#demolition"><div class="card-img"><img src="assets/img/svc-demolition-800.webp" srcset="assets/img/svc-demolition-240.webp 240w, assets/img/svc-demolition-480.webp 480w, assets/img/svc-demolition-800.webp 800w, assets/img/svc-demolition-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Excavator demolishing a structure" width="1536" height="1024" loading="lazy"></div><div class="card-body"><h3 class="h">Demolition &amp; Removal</h3><p>Houses to factories, taken down and carted away.</p></div></a>
+      <a class="card reveal" data-delay="80" href="services.html#groundworks"><div class="card-img"><img src="assets/img/svc-groundworks-800.webp" srcset="assets/img/svc-groundworks-240.webp 240w, assets/img/svc-groundworks-480.webp 480w, assets/img/svc-groundworks-800.webp 800w, assets/img/svc-groundworks-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Pipes being laid in a trench" width="1536" height="1024" loading="lazy"></div><div class="card-body"><h3 class="h">Ground Works, Pipe Laying &amp; Roads</h3><p>Earthworks, underground services, drainage and access roads.</p></div></a>
+      <a class="card reveal" data-delay="160" href="services.html#offshutter"><div class="card-img"><img src="assets/img/svc-offshutter-800.webp" srcset="assets/img/svc-offshutter-240.webp 240w, assets/img/svc-offshutter-480.webp 480w, assets/img/svc-offshutter-800.webp 800w, assets/img/svc-offshutter-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Off-shutter concrete wall and stairs" width="1536" height="1024" loading="lazy"></div><div class="card-body"><h3 class="h">Off-Shutter Concrete</h3><p>Feature walls and cores with a clean, exposed finish.</p></div></a>
+      <a class="card reveal" href="services.html#formwork"><div class="card-img"><img src="assets/img/svc-formwork-800.webp" srcset="assets/img/svc-formwork-240.webp 240w, assets/img/svc-formwork-480.webp 480w, assets/img/svc-formwork-800.webp 800w, assets/img/svc-formwork-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Rebar and formwork on a slab deck" width="1536" height="1024" loading="lazy"></div><div class="card-body"><h3 class="h">Formwork &amp; Reinforced Concrete</h3><p>Slabs, columns, beams and foundations, shuttered and steel-fixed.</p></div></a>
+      <a class="card reveal" data-delay="80" href="services.html#plumbing"><div class="card-img"><img src="assets/img/svc-irrigation-800.webp" srcset="assets/img/svc-irrigation-240.webp 240w, assets/img/svc-irrigation-480.webp 480w, assets/img/svc-irrigation-800.webp 800w, assets/img/svc-irrigation-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Irrigation riser and valve being fitted to a mainline in a vineyard trench" width="1536" height="1030" loading="lazy"></div><div class="card-body"><h3 class="h">Plumbing &amp; Irrigation</h3><p>Water lines, reservoirs and vineyard irrigation.</p></div></a>
+      <a class="card reveal" data-delay="160" href="services.html#marine"><div class="card-img"><img src="assets/img/svc-marine-800.webp" srcset="assets/img/svc-marine-240.webp 240w, assets/img/svc-marine-480.webp 480w, assets/img/svc-marine-800.webp 800w, assets/img/svc-marine-1200.webp 1200w" sizes="(max-width: 720px) 104px, (max-width: 1100px) 50vw, 400px" alt="Long-reach excavator placing armour units on a breakwater" width="1536" height="1024" loading="lazy"></div><div class="card-body"><h3 class="h">Marine &amp; Harbour Works</h3><p>Quay walls, breakwaters and harbour structures.</p></div></a>
     </div>
   </div>
 </section>
@@ -171,22 +187,22 @@
   <div class="wrap stack">
     <div class="stack work-head reveal">
       <div class="eyebrow">Selected work</div>
-      <h2 class="h h2">Homes, harbours, platforms, high-rise cores and farm water.</h2>
+      <h2 class="h h2">Homes, Harbours, Platforms, High-Rise Cores and Farm Water.</h2>
     </div>
     <div class="feature reveal">
       <div class="ratio"><img src="assets/img/work-harbour-quay-1200.webp" srcset="assets/img/work-harbour-quay-480.webp 480w, assets/img/work-harbour-quay-800.webp 800w, assets/img/work-harbour-quay-1200.webp 1200w" sizes="(max-width: 1080px) 100vw, 600px" alt="Excavator breaking out an old harbour quay wall" width="1536" height="1024" loading="lazy"><span class="illus-tag">Illustration based on an Apex project</span></div>
       <div class="stack feature-copy">
         <div class="eyebrow">Marine · West Coast</div>
-        <h3 class="h">Harbour quay demolition &amp; rebuild</h3>
+        <h3 class="h">Harbour Quay Demolition &amp; Rebuild</h3>
         <p>Breaking out a failed quay wall over working water, then rebuilding it in precast concrete with new bollards. The kind of job few land-based contractors will price.</p>
         <div class="tags"><span>Demolition</span><span>Marine works</span><span>Precast concrete</span></div>
       </div>
     </div>
     <div class="work-grid">
-      <div class="stack work-item reveal"><div class="ratio"><img src="assets/img/work-house-800.webp" srcset="assets/img/work-house-480.webp 480w, assets/img/work-house-800.webp 800w" sizes="(max-width: 720px) 50vw, 300px" alt="Newly completed two-bedroom house in Worcester on handover day" width="1536" height="1030" loading="lazy"></div><div class="eyebrow">Residential · Worcester</div><h3 class="h">New two-bedroom home</h3></div>
-      <div class="stack work-item reveal" data-delay="80"><div class="ratio"><img src="assets/img/work-industrial-800.webp" srcset="assets/img/work-industrial-480.webp 480w, assets/img/work-industrial-800.webp 800w" sizes="(max-width: 720px) 50vw, 300px" alt="Industrial platform with sewer pipes being laid" width="1536" height="1024" loading="lazy"></div><div class="eyebrow">Ground works · Worcester</div><h3 class="h">Industrial platform &amp; services</h3></div>
-      <div class="stack work-item reveal" data-delay="160"><div class="ratio"><img src="assets/img/work-highrise-800.webp" srcset="assets/img/work-highrise-480.webp 480w, assets/img/work-highrise-800.webp 800w" sizes="(max-width: 720px) 50vw, 300px" alt="Off-shutter concrete lift core rising on a high-rise" width="1536" height="1024" loading="lazy"></div><div class="eyebrow">Concrete · Cape Town</div><h3 class="h">Off-shutter high-rise core</h3></div>
-      <div class="stack work-item reveal" data-delay="240"><div class="ratio"><img src="assets/img/work-farm-water-800.webp" srcset="assets/img/work-farm-water-480.webp 480w, assets/img/work-farm-water-800.webp 800w" sizes="(max-width: 720px) 50vw, 300px" alt="New concrete reservoir and bulk water line above vineyards" width="1536" height="1024" loading="lazy"></div><div class="eyebrow">Water · De Doorns</div><h3 class="h">Farm bulk water line &amp; reservoir</h3></div>
+      <div class="stack work-item reveal"><div class="ratio"><img src="assets/img/work-house-800.webp" srcset="assets/img/work-house-480.webp 480w, assets/img/work-house-800.webp 800w" sizes="(max-width: 720px) 50vw, 300px" alt="Newly completed two-bedroom house in Worcester on handover day" width="1536" height="1030" loading="lazy"></div><div class="eyebrow">Residential · Worcester</div><h3 class="h">New Two-Bedroom Home</h3></div>
+      <div class="stack work-item reveal" data-delay="80"><div class="ratio"><img src="assets/img/work-industrial-800.webp" srcset="assets/img/work-industrial-480.webp 480w, assets/img/work-industrial-800.webp 800w" sizes="(max-width: 720px) 50vw, 300px" alt="Industrial platform with sewer pipes being laid" width="1536" height="1024" loading="lazy"></div><div class="eyebrow">Ground works · Worcester</div><h3 class="h">Industrial Platform &amp; Services</h3></div>
+      <div class="stack work-item reveal" data-delay="160"><div class="ratio"><img src="assets/img/work-highrise-800.webp" srcset="assets/img/work-highrise-480.webp 480w, assets/img/work-highrise-800.webp 800w" sizes="(max-width: 720px) 50vw, 300px" alt="Off-shutter concrete lift core rising on a high-rise" width="1536" height="1024" loading="lazy"></div><div class="eyebrow">Concrete · Cape Town</div><h3 class="h">Off-Shutter High-Rise Core</h3></div>
+      <div class="stack work-item reveal" data-delay="240"><div class="ratio"><img src="assets/img/work-farm-water-800.webp" srcset="assets/img/work-farm-water-480.webp 480w, assets/img/work-farm-water-800.webp 800w" sizes="(max-width: 720px) 50vw, 300px" alt="New concrete reservoir and bulk water line above vineyards" width="1536" height="1024" loading="lazy"></div><div class="eyebrow">Water · De Doorns</div><h3 class="h">Farm Bulk Water Line &amp; Reservoir</h3></div>
     </div>
     <p class="fine-print">Project images are illustrations based on Apex projects until site photos replace them.</p>
   </div>
@@ -196,7 +212,7 @@
   <div class="wrap split">
     <div class="ratio r43 reveal"><img src="assets/img/site-team-1200.webp" srcset="assets/img/site-team-480.webp 480w, assets/img/site-team-800.webp 800w, assets/img/site-team-1200.webp 1200w" sizes="(max-width: 960px) 100vw, 590px" alt="Site team reviewing drawings on a bakkie bonnet" width="1536" height="1024" loading="lazy"></div>
     <div class="stack split-copy reveal" data-delay="100">
-      <h2 class="h h2-sm">Built by a man who started under the water.</h2>
+      <h2 class="h h2-sm">Built by a Man Who Started Under the Water.</h2>
       <p>Anthony Antoncich worked as a construction diver on harbour projects in Europe and South Africa, welding, blasting and laying pipe below the waterline. 26 years ago he started Apex. Today it runs from De Doorns and builds for homeowners, farms and commercial and industrial clients across the Western Cape.</p>
       <a class="btn btn-navy" href="about.html" style="align-self: flex-start">More about Apex</a>
     </div>
@@ -206,7 +222,7 @@
 <section class="cta">
   <div class="wrap">
     <div class="stack cta-copy">
-      <h2 class="h">Got a site to clear or a structure to build?</h2>
+      <h2 class="h">Got a Site to Clear or a Structure to Build?</h2>
       <p>Send Anthony a WhatsApp with photos and the location. You get a straight answer on time frame, materials and cost.</p>
     </div>
     <a class="btn btn-navy btn-xl" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20Apex%20on%20your%20website." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp 075 314 7597</a>
@@ -227,6 +243,22 @@
   </div>
 </footer>
 
+<!-- Floating WhatsApp button: opens a 3-option panel; without JS it links straight to WhatsApp -->
+<div class="wa-float">
+  <div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat to Anthony on WhatsApp" hidden>
+    <div class="wa-head">
+      <strong>Chat to Anthony</strong>
+      <span>Pick a topic. WhatsApp opens with your message ready to send.</span>
+      <button type="button" class="wa-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="wa-opts">
+      <a class="wa-opt" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20Apex%20on%20your%20website%20and%20I%27d%20like%20a%20quote%20for%3A%20" target="_blank" rel="noopener"><strong>Get a quote</strong><span>Tell Anthony what needs doing</span></a>
+      <a class="wa-opt" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20Apex%20on%20your%20website.%20I%27m%20sending%20you%20photos%20of%20my%20site." target="_blank" rel="noopener"><strong>Send site photos</strong><span>Share pictures of the site or job</span></a>
+      <a class="wa-opt" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20Apex%20on%20your%20website.%20My%20question%20is%3A%20" target="_blank" rel="noopener"><strong>Ask a question</strong><span>Anything else about a project</span></a>
+    </div>
+  </div>
+  <a class="wa-fab" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20Apex%20on%20your%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" aria-controls="wa-panel" aria-expanded="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+</div>
 <div class="action-bar" aria-label="Quick contact">
   <a class="btn btn-navy" href="tel:+27753147597">Call</a>
   <a class="btn btn-yellow" href="https://wa.me/27753147597?text=Hi%20Anthony%2C%20I%20found%20Apex%20on%20your%20website." target="_blank" rel="noopener">WhatsApp</a>
