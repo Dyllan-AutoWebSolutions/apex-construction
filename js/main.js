@@ -96,7 +96,7 @@
       (navigator.connection && navigator.connection.saveData);
     if (vid) vid.addEventListener('playing', function () { vid.classList.add('playing'); });
     var startVideo = function (fromStart) {
-      if (!vid || noVideo) return;
+      if (!vid || noVideo || homeHero.classList.contains('motion-paused') || homeHero.classList.contains('offscreen')) return;
       if (!vid.getAttribute('src')) vid.src = window.innerWidth <= 720 ? vid.getAttribute('data-src-sm') : vid.getAttribute('data-src');
       if (fromStart) vid.currentTime = 0;
       var p = vid.play();
@@ -132,6 +132,37 @@
     var initial = new URLSearchParams(window.location.search).get('hero') === 'slides' ? 'slides' : 'video';
     if (document.readyState === 'complete') setHero(initial);
     else window.addEventListener('load', function () { setHero(initial); });
+  }
+
+  // Pause / play button for moving hero backgrounds (Home video + slideshow, Services slideshow)
+  document.querySelectorAll('.motion-toggle').forEach(function (btn) {
+    var hero = btn.closest('.hero');
+    var video = hero.querySelector('.hero-video');
+    btn.addEventListener('click', function () {
+      var paused = hero.classList.toggle('motion-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
+      if (!video) return;
+      if (paused) { video.pause(); return; }
+      if (hero.getAttribute('data-hero') === 'slides') return;
+      if (!video.getAttribute('src')) video.src = window.innerWidth <= 720 ? video.getAttribute('data-src-sm') : video.getAttribute('data-src');
+      var p = video.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
+
+  // Save battery/data: pause the hero video while it is scrolled out of view
+  var heroVid = document.querySelector('.hero-video');
+  if (heroVid && 'IntersectionObserver' in window) {
+    var vHero = heroVid.closest('.hero');
+    new IntersectionObserver(function (entries) {
+      var visible = entries[0].isIntersecting;
+      vHero.classList.toggle('offscreen', !visible);
+      if (!heroVid.getAttribute('src')) return;
+      if (!visible) heroVid.pause();
+      else if (!vHero.classList.contains('motion-paused') && vHero.getAttribute('data-hero') !== 'slides') {
+        var p = heroVid.play(); if (p && p.catch) p.catch(function () {});
+      }
+    }, { threshold: 0 }).observe(vHero);
   }
 
   // Footer year
