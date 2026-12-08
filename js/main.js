@@ -86,55 +86,25 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Home hero: time-lapse video by default, 5-stage slideshow as the alternative.
-  // The video loads after the page has loaded (the poster image is the LCP), and never
-  // plays for reduce-motion or data-saver users: they keep the poster.
+  // Home hero: time-lapse video. It loads after the page has loaded (the poster image is the LCP),
+  // and never plays for reduce-motion or data-saver users: they keep the poster.
   var homeHero = document.querySelector('.hero-home');
   if (homeHero) {
     var vid = homeHero.querySelector('.hero-video');
     var noVideo = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
       (navigator.connection && navigator.connection.saveData);
     if (vid) vid.addEventListener('playing', function () { vid.classList.add('playing'); });
-    var startVideo = function (fromStart) {
+    var startVideo = function () {
       if (!vid || noVideo || homeHero.classList.contains('motion-paused') || homeHero.classList.contains('offscreen')) return;
       if (!vid.getAttribute('src')) vid.src = window.innerWidth <= 720 ? vid.getAttribute('data-src-sm') : vid.getAttribute('data-src');
-      if (fromStart) vid.currentTime = 0;
       var p = vid.play();
       if (p && p.catch) p.catch(function () {});
     };
-    var loadSlides = function () {
-      homeHero.querySelectorAll('.slide[data-src]').forEach(function (img) {
-        img.srcset = img.getAttribute('data-srcset');
-        img.src = img.getAttribute('data-src');
-        img.removeAttribute('data-src');
-        img.removeAttribute('data-srcset');
-      });
-    };
-    var setHero = function (mode, fromStart) {
-      homeHero.setAttribute('data-hero', mode);
-      if (mode === 'slides') { loadSlides(); if (vid) vid.pause(); }
-      else startVideo(fromStart);
-      // DEMO ONLY (remove with the .hero-demo block before launch)
-      homeHero.querySelectorAll('.hero-demo button').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
-      });
-    };
-    // DEMO ONLY: switch buttons + ?hero=slides link
-    homeHero.querySelectorAll('.hero-demo button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var mode = b.getAttribute('data-mode');
-        setHero(mode, true);
-        var url = new URL(window.location.href);
-        if (mode === 'slides') url.searchParams.set('hero', 'slides'); else url.searchParams.delete('hero');
-        history.replaceState(null, '', url);
-      });
-    });
-    var initial = new URLSearchParams(window.location.search).get('hero') === 'slides' ? 'slides' : 'video';
-    if (document.readyState === 'complete') setHero(initial);
-    else window.addEventListener('load', function () { setHero(initial); });
+    if (document.readyState === 'complete') startVideo();
+    else window.addEventListener('load', startVideo);
   }
 
-  // Pause / play button for moving hero backgrounds (Home video + slideshow, Services slideshow)
+  // Pause / play button for moving hero backgrounds (Home video, Services slideshow)
   document.querySelectorAll('.motion-toggle').forEach(function (btn) {
     var hero = btn.closest('.hero');
     var video = hero.querySelector('.hero-video');
@@ -144,7 +114,6 @@
       btn.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
       if (!video) return;
       if (paused) { video.pause(); return; }
-      if (hero.getAttribute('data-hero') === 'slides') return;
       if (!video.getAttribute('src')) video.src = window.innerWidth <= 720 ? video.getAttribute('data-src-sm') : video.getAttribute('data-src');
       var p = video.play(); if (p && p.catch) p.catch(function () {});
     });
@@ -159,7 +128,7 @@
       vHero.classList.toggle('offscreen', !visible);
       if (!heroVid.getAttribute('src')) return;
       if (!visible) heroVid.pause();
-      else if (!vHero.classList.contains('motion-paused') && vHero.getAttribute('data-hero') !== 'slides') {
+      else if (!vHero.classList.contains('motion-paused')) {
         var p = heroVid.play(); if (p && p.catch) p.catch(function () {});
       }
     }, { threshold: 0 }).observe(vHero);
