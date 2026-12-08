@@ -1,8 +1,13 @@
 /* Apex Demolition, Ground Works & Construction
    Tokens come from the approved mockup (canvas v2, 3 Dec 2026). */
-/* Self-hosted fonts (Google Fonts, SIL Open Font License), latin subset, variable weight */
-@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 600 900; font-display: swap; src: url(../fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(../fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Self-hosted fonts.
+   Apex Mk2 (Jeremy Nelson, 1001Fonts Free For Commercial Use licence: web embedding allowed, file unmodified, only converted to woff2) = headings.
+   Barlow (Google Fonts, SIL Open Font License, latin subset) = body, buttons, labels. */
+@font-face { font-family: 'Apex Mk2'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../fonts/apex-mk2.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/barlow-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/barlow-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/barlow-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 800; font-display: swap; src: url(../fonts/barlow-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --navy: #011E52;
   --navy-dark: #00143A;
@@ -16,8 +21,9 @@
   --on-navy: #C9D3E3;
   --on-navy-muted: #9FB0C9;
   --on-navy-light: #E6EBF3;
-  --head: "Archivo", system-ui, sans-serif;
-  --body: "Inter", system-ui, sans-serif;
+  --display: "Apex Mk2", "Barlow", system-ui, sans-serif;
+  --head: "Barlow", system-ui, sans-serif;
+  --body: "Barlow", system-ui, sans-serif;
   --wrap: 1240px;
   --header-h: 93px;
 }
@@ -32,7 +38,7 @@ a:hover { color: var(--navy-dark); }
 .on-navy :focus-visible { outline-color: #fff; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
-.h { font-family: var(--head); letter-spacing: -0.01em; margin: 0; }
+.h { font-family: var(--display); font-weight: 400; letter-spacing: 0; margin: 0; }
 .eyebrow { font: 700 13px/1 var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--yellow); color: var(--navy); padding: 12px 18px; font-weight: 700; }
 .skip:focus { left: 8px; }
