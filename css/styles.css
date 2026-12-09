@@ -45,8 +45,6 @@ a:hover { color: var(--navy-dark); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Content still to be confirmed by the client. Remove the wrapper once filled. */
-.tbc { background: #FFF4D6; outline: 1px dashed #C98F00; padding: 0 4px; }
-.on-navy .tbc, .tbc-dark { background: rgba(254,181,1,.15); outline-color: var(--yellow); color: var(--on-navy); }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 4px; font: 700 16px/1 var(--head); text-decoration: none; border: 2px solid transparent; transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
@@ -160,7 +158,6 @@ h1, h2, h3 { text-wrap: balance; }
 .work-head { gap: 16px; max-width: 720px; }
 .feature { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 40px; align-items: center; }
 .ratio { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
-.illus-tag { position: absolute; left: 12px; bottom: 12px; background: rgba(0,20,58,.85); color: #DCE3EE; font-size: 13px; padding: 6px 10px; }
 .feature-copy { gap: 18px; }
 .feature-copy h3 { font-size: 34px; line-height: 1.1; font-weight: 800; }
 .feature-copy p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--on-navy); }
@@ -172,7 +169,6 @@ h1, h2, h3 { text-wrap: balance; }
 .work-item h3 { font-size: 21px; font-weight: 800; }
 .work-item .ratio img { transition: transform .5s ease; }
 .work-item:hover .ratio img { transform: scale(1.04); }
-.fine-print { margin: 0; font-size: 13px; color: var(--on-navy-muted); }
 
 /* Split (image + text) */
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 64px; align-items: center; }
@@ -230,7 +226,6 @@ h1, h2, h3 { text-wrap: balance; }
 .skill { background: var(--navy-dark); padding: 20px; display: flex; flex-direction: column; gap: 6px; border-top: 3px solid var(--yellow); }
 .skill strong { font: 800 18px/1.3 var(--head); }
 .skill span { font-size: 15px; line-height: 1.55; color: var(--on-navy); }
-.diver-note { margin: 0; font-size: 14px; color: var(--on-navy-muted); }
 .diffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
 .diff { background: #fff; padding: 36px 32px; display: flex; flex-direction: column; gap: 16px; }
 .diff h3 { font-size: 22px; font-weight: 800; }

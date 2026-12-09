@@ -89,7 +89,7 @@
     document.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
       var a = e.target.closest('a[href^="https://wa.me/"]');
-      if (!a || document.documentElement.classList.contains('rv-on')) return; // Notes mode keeps its own clicks
+      if (!a) return;
       e.preventDefault();
       lastOpener = a;
       enqErr.hidden = true;
